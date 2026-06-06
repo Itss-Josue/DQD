@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DQD | Duela a Quien Le Duela — Periodismo sin filtros</title>
+    <meta name="description" content="DUELA A QUIÉN LE DUELA (DQD) es un programa periodístico dedicado a la investigación de la forma más amena, con reportajes de entretenimiento e informativos.">
+    <meta property="og:title" content="DQD | Duela a Quien Le Duela">
+    <meta property="og:description" content="Periodismo de investigación sin filtros. Reportajes que informan y entretienen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Noise overlay -->
+<div class="noise-overlay"></div>
+
+<!-- Ambient canvas -->
+<canvas id="ambient-canvas"></canvas>
+
+<!-- HEADER -->
+<header class="main-header" id="header">
+    <div class="header-container">
+        <a href="#inicio" class="logo-link">
+            <div class="logo-dqd">
+                <span class="logo-d">D</span>
+                <span class="logo-bolt">
+                    <svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="22,2 8,32 18,32 18,58 32,28 22,28" fill="white"/>
+                        <polygon points="22,2 8,32 18,32 18,58 32,28 22,28" fill="url(#bolt-grad)" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="bolt-grad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ff3b3b"/>
+                                <stop offset="100%" stop-color="#ff8c00"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+                <span class="logo-d">D</span>
+            </div>
+            <div class="logo-sub">Duela a Quien Le Duela</div>
+        </a>
+
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#reportajes" class="nav-link">Reportajes</a></li>
+                <li><a href="#galeria" class="nav-link">Galería</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank" class="btn-fb">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Síguenos
+            </a>
+            <a href="tel:914901824" class="btn-call">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                914 901 824
+            </a>
+            <button class="mobile-toggle" id="mobile-toggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section" id="inicio">
+    <div class="hero-bg">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-ticker">
+        <div class="ticker-track">
+            <span>DUELA A QUIEN LE DUELA</span><span class="ticker-sep">⚡</span>
+            <span>PERIODISMO SIN FILTROS</span><span class="ticker-sep">⚡</span>
+            <span>REPORTAJES DE INVESTIGACIÓN</span><span class="ticker-sep">⚡</span>
+            <span>ENTRETENIMIENTO INFORMATIVO</span><span class="ticker-sep">⚡</span>
+            <span>DUELA A QUIEN LE DUELA</span><span class="ticker-sep">⚡</span>
+            <span>PERIODISMO SIN FILTROS</span><span class="ticker-sep">⚡</span>
+            <span>REPORTAJES DE INVESTIGACIÓN</span><span class="ticker-sep">⚡</span>
+            <span>ENTRETENIMIENTO INFORMATIVO</span><span class="ticker-sep">⚡</span>
+        </div>
+    </div>
+
+    <div class="container hero-container">
+        <div class="hero-left">
+            <div class="hero-badge-wrap">
+                <div class="hero-live-dot"></div>
+                <span>PROGRAMA EN VIVO</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-title-line">DUELA</span>
+                <span class="hero-title-line accent-line">A QUIEN</span>
+                <span class="hero-title-line">LE DUELA</span>
+            </h1>
+
+            <p class="hero-desc">
+                Periodismo de investigación que no se detiene. Reportajes que informan, sorprenden y sacuden la realidad — sin miedo, sin censura.
+            </p>
+
+            <div class="hero-btns">
+                <a href="#reportajes" class="btn-primary-hero">
+                    Ver Reportajes
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank" class="btn-outline-hero">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num" data-target="500">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Reportajes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="10">0</span><span class="stat-plus">K+</span>
+                    <span class="stat-label">Seguidores</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="5">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Años al aire</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOTO EQUIPO -->
+        <div class="hero-right">
+            <div class="hero-team-wrap">
+                <div class="hero-team-glow"></div>
+                <div class="hero-team-frame">
+                    <img src="equipo.png" alt="Equipo DQD — Duela a Quien Le Duela" class="hero-team-img">
+                    <div class="hero-team-overlay-bottom"></div>
+                </div>
+                <div class="hero-team-badge">
+                    <span class="htb-dot">⚡</span>
+                    <span>El equipo DQD</span>
+                </div>
+                <div class="hero-team-label-left">Sin filtros</div>
+                <div class="hero-team-label-right">Sin censura</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+        <div class="scroll-line"></div>
+        <span>SCROLL</span>
+    </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about-section" id="nosotros">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-visual">
+                <div class="about-logo-display">
+                    <div class="about-logo-ring ring-1"></div>
+                    <div class="about-logo-ring ring-2"></div>
+                    <div class="about-logo-ring ring-3"></div>
+                    <div class="about-logo-inner">
+                        <div class="logo-big-dqd">
+                            <span>D</span>
+                            <svg viewBox="0 0 40 60" class="logo-big-bolt" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="22,2 8,32 18,32 18,58 32,28 22,28" fill="white"/>
+                            </svg>
+                            <span>D</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-tag-1 floating-tag">Investigación</div>
+                <div class="about-tag-2 floating-tag">Sin censura</div>
+                <div class="about-tag-3 floating-tag">Entretenimiento</div>
+            </div>
+
+            <div class="about-content">
+                <div class="section-eyebrow">Quiénes somos</div>
+                <h2 class="section-title">El programa que <span class="text-red">nadie puede callar</span></h2>
+                <p class="about-desc">
+                    <strong>DUELA A QUIÉN LE DUELA</strong> es un programa periodístico dedicado a la investigación de la forma más amena. Realizamos reportajes de entretenimiento que a su vez informan, generando contenido de impacto real en nuestra comunidad.
+                </p>
+                <p class="about-desc">
+                    Nuestro lema no es solo un nombre — es una declaración. Decimos la verdad, sea quien sea el afectado. Con valentía, rigor y un estilo dinámico que engancha desde el primer segundo.
+                </p>
+
+                <div class="about-pillars">
+                    <div class="pillar-item">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        </div>
+                        <div>
+                            <h4>Investigación Profunda</h4>
+                            <p>Vamos a las fuentes, verificamos y exponemos</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        </div>
+                        <div>
+                            <h4>Formato Dinámico</h4>
+                            <p>Entretenido, ágil y directo al corazón del tema</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <h4>Impacto Comunitario</h4>
+                            <p>Noticias que afectan a nuestra gente, nuestra región</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REPORTAJES / SECCIONES -->
+<section class="reportajes-section" id="reportajes">
+    <div class="container">
+        <div class="section-header-center">
+            <div class="section-eyebrow">Contenido</div>
+            <h2 class="section-title">Nuestros <span class="text-red">Reportajes</span></h2>
+            <p class="section-desc">Investigación que informa, entretiene y no deja indiferente a nadie.</p>
+        </div>
+
+        <div class="reportajes-grid">
+            <div class="rep-card rep-card-featured fade-in">
+                <div class="rep-card-bg" style="background: linear-gradient(135deg,#1a0000 0%,#3d0000 100%)"></div>
+                <div class="rep-tag">Investigación</div>
+                <h3>Reportajes de Fondo</h3>
+                <p>Investigaciones exhaustivas sobre temas que impactan a la sociedad. Sin rodeos, con evidencia.</p>
+                <div class="rep-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    Formato video
+                </div>
+            </div>
+
+            <div class="rep-card fade-in">
+                <div class="rep-card-bg" style="background: linear-gradient(135deg,#0d1a00 0%,#1a3d00 100%)"></div>
+                <div class="rep-tag">Entrevistas</div>
+                <h3>Cara a Cara</h3>
+                <p>Entrevistas directas a protagonistas, testigos y actores clave de las noticias más importantes.</p>
+                <div class="rep-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    En vivo
+                </div>
+            </div>
+
+            <div class="rep-card fade-in">
+                <div class="rep-card-bg" style="background: linear-gradient(135deg,#000d1a 0%,#001a3d 100%)"></div>
+                <div class="rep-tag">Crónicas</div>
+                <h3>En el Campo</h3>
+                <p>Nuestros reporteros en la calle, donde ocurren los hechos. Crónicas vivas de la realidad.</p>
+                <div class="rep-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Tiempo real
+                </div>
+            </div>
+
+            <div class="rep-card fade-in">
+                <div class="rep-card-bg" style="background: linear-gradient(135deg,#1a001a 0%,#3d003d 100%)"></div>
+                <div class="rep-tag">Especiales</div>
+                <h3>Ediciones Especiales</h3>
+                <p>Programas temáticos de largo aliento sobre problemáticas sociales, políticas y culturales de impacto.</p>
+                <div class="rep-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Exclusivo
+                </div>
+            </div>
+
+            <div class="rep-card fade-in">
+                <div class="rep-card-bg" style="background: linear-gradient(135deg,#1a0d00 0%,#3d2000 100%)"></div>
+                <div class="rep-tag">Comunidad</div>
+                <h3>Voz del Pueblo</h3>
+                <p>Dando voz a quienes no son escuchados. Historias reales de personas que merecen ser contadas.</p>
+                <div class="rep-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    Historias reales
+                </div>
+            </div>
+
+            <div class="rep-card rep-cta fade-in">
+                <div class="rep-cta-inner">
+                    <div class="rep-cta-bolt">⚡</div>
+                    <h3>¿Tienes una denuncia?</h3>
+                    <p>Contáctanos y tu historia puede ser nuestro próximo reportaje.</p>
+                    <a href="#contacto" class="btn-rep-cta">Escribir al equipo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TICKER ROJO -->
+<div class="breaking-ticker">
+    <div class="breaking-label">⚡ DQD</div>
+    <div class="breaking-track">
+        <div class="breaking-inner">
+            <span>Periodismo de investigación sin filtros · </span>
+            <span>Seguinos en Facebook: @DQD · </span>
+            <span>Contacto: 914 901 824 · </span>
+            <span>Reportajes que marcan la diferencia · </span>
+            <span>DUELA A QUIEN LE DUELA · </span>
+            <span>Periodismo de investigación sin filtros · </span>
+            <span>Seguinos en Facebook: @DQD · </span>
+            <span>Contacto: 914 901 824 · </span>
+        </div>
+    </div>
+</div>
+
+<!-- GALERÍA / DETRÁS DE CÁMARAS -->
+<section class="galeria-section" id="galeria">
+    <div class="container">
+        <div class="section-header-center">
+            <div class="section-eyebrow">Detrás de cámaras</div>
+            <h2 class="section-title">La <span class="text-red">Historia</span> del Programa</h2>
+        </div>
+
+        <div class="galeria-grid">
+            <div class="gal-item gal-big fade-in">
+                <div class="gal-placeholder">
+                    <div class="gal-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </div>
+                    <span>En Producción</span>
+                </div>
+                <div class="gal-overlay">
+                    <span>Equipo DQD en acción</span>
+                </div>
+            </div>
+            <div class="gal-item fade-in">
+                <div class="gal-placeholder">
+                    <div class="gal-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+                    <span>Grabación</span>
+                </div>
+                <div class="gal-overlay"><span>Detrás de cámaras</span></div>
+            </div>
+            <div class="gal-item fade-in">
+                <div class="gal-placeholder">
+                    <div class="gal-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg></div>
+                    <span>Equipo</span>
+                </div>
+                <div class="gal-overlay"><span>El equipo DQD</span></div>
+            </div>
+            <div class="gal-item fade-in">
+                <div class="gal-placeholder">
+                    <div class="gal-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <span>En campo</span>
+                </div>
+                <div class="gal-overlay"><span>Reporteros en campo</span></div>
+            </div>
+            <div class="gal-item fade-in">
+                <div class="gal-placeholder">
+                    <div class="gal-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <span>Comunidad</span>
+                </div>
+                <div class="gal-overlay"><span>Con nuestra comunidad</span></div>
+            </div>
+        </div>
+
+        <div class="galeria-cta">
+            <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank" class="btn-galeria">
+                Ver todo en Facebook
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- VALORES / MANIFESTO -->
+<section class="manifiesto-section">
+    <div class="container">
+        <div class="manifiesto-grid">
+            <div class="manifiesto-text fade-in">
+                <div class="section-eyebrow">Nuestro Manifiesto</div>
+                <h2 class="manifiesto-title">El periodismo <br><span class="text-red">que Perú necesita</span></h2>
+                <p>Cuando nadie más habla, nosotros lo hacemos. Cuando todos callan, DQD da la cara. Este es nuestro compromiso contigo: información real, sin maquillaje, sin censura.</p>
+                <a href="#contacto" class="btn-manifiesto">Sé parte del cambio</a>
+            </div>
+            <div class="manifiesto-values fade-in">
+                <div class="value-card">
+                    <div class="value-num">01</div>
+                    <div>
+                        <h4>Veracidad</h4>
+                        <p>Todo lo que publicamos está verificado y respaldado</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">02</div>
+                    <div>
+                        <h4>Valentía</h4>
+                        <p>No nos detenemos ante presiones políticas ni económicas</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">03</div>
+                    <div>
+                        <h4>Cercanía</h4>
+                        <p>Hablamos en el lenguaje de la gente, para la gente</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">04</div>
+                    <div>
+                        <h4>Impacto</h4>
+                        <p>Cada reportaje busca generar un cambio real en la sociedad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto-section" id="contacto">
+    <div class="container">
+        <div class="section-header-center">
+            <div class="section-eyebrow">Contáctanos</div>
+            <h2 class="section-title">¿Tienes algo que <span class="text-red">contar?</span></h2>
+            <p class="section-desc">Denuncias, colaboraciones, entrevistas — escríbenos. Si es verdad, lo cubrimos.</p>
+        </div>
+
+        <div class="contacto-grid">
+            <div class="contact-info fade-in">
+                <div class="contact-card-item">
+                    <div class="contact-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <a href="tel:914901824">914 901 824</a>
+                    </div>
+                </div>
+
+                <div class="contact-card-item">
+                    <div class="contact-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/51914901824?text=Hola%20DQD%2C%20tengo%20una%20denuncia%2Fcolaboraci%C3%B3n" target="_blank">Escribir por WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="contact-card-item">
+                    <div class="contact-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Facebook</h4>
+                        <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank">@DQD en Facebook</a>
+                    </div>
+                </div>
+
+                <div class="contact-denuncia-box">
+                    <div class="denuncia-bolt">⚡</div>
+                    <h4>¿Tienes una denuncia?</h4>
+                    <p>Tus datos son confidenciales. Contáctanos con confianza — lo que nos cuentes, lo investigamos.</p>
+                </div>
+            </div>
+
+            <div class="contact-form-wrap fade-in">
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label>Tu nombre</label>
+                        <input type="text" placeholder="¿Cómo te llamas?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp</label>
+                        <input type="tel" placeholder="Tu número de contacto">
+                    </div>
+                    <div class="form-group">
+                        <label>Asunto</label>
+                        <select>
+                            <option value="">Selecciona el motivo</option>
+                            <option>Denuncia ciudadana</option>
+                            <option>Propuesta de reportaje</option>
+                            <option>Entrevista / Colaboración</option>
+                            <option>Publicidad / Auspicios</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tu mensaje</label>
+                        <textarea placeholder="Cuéntanos lo que necesitas..." rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-form-send">
+                        Enviar mensaje
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                    <div class="form-success" id="form-success">
+                        ✅ ¡Mensaje enviado! Te contactaremos pronto.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="footer-top-bar"></div>
+    <div class="container footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo-dqd">
+                <span>D</span>
+                <svg viewBox="0 0 30 44" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="30">
+                    <polygon points="16,1 6,23 13,23 13,43 24,21 17,21" fill="#ff3b3b"/>
+                </svg>
+                <span>D</span>
+            </div>
+            <p class="footer-tagline">DUELA A QUIEN LE DUELA</p>
+            <p class="footer-desc">Periodismo de investigación sin filtros. Reportajes que informan, entretienen y generan impacto real.</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank" class="social-link" aria-label="Facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://wa.me/51914901824" target="_blank" class="social-link" aria-label="WhatsApp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="tel:914901824" class="social-link" aria-label="Llamar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <h5>Navegación</h5>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#reportajes">Reportajes</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact-block">
+            <h5>Contacto Directo</h5>
+            <div class="footer-contact-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8"/></svg>
+                <a href="tel:914901824">914 901 824</a>
+            </div>
+            <div class="footer-contact-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <a href="https://www.facebook.com/profile.php?id=100076071011843" target="_blank">Facebook DQD</a>
+            </div>
+            <div class="footer-denuncia">
+                <a href="https://wa.me/51914901824?text=Hola%20DQD%2C%20tengo%20una%20denuncia" target="_blank" class="btn-denuncia-footer">
+                    ⚡ Enviar denuncia
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>© 2026 DQD — Duela a Quien Le Duela. Todos los derechos reservados.</p>
+            <p class="footer-credit">Periodismo sin filtros · 914 901 824</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/51914901824?text=Hola%20DQD%2C%20quisiera%20contactarlos" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-tooltip">¡Escríbenos!</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
